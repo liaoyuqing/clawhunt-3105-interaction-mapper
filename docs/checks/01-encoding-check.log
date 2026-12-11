@@ -1,0 +1,16 @@
+# step: 01-encoding-check
+# cwd: <repo>
+# command: python scripts/check_encoding.py
+# EXIT_CODE: 0
+# ---- stdout ----
+file=interactions_sample.csv
+bytes=18946
+utf8_bom=False
+gb18030_decoded=True
+utf8_decode_fails=True (proof the file is not UTF-8)
+header_columns=11 data_rows=54 row_widths=[11]
+max_cell_chars=5206 cjk_chars=8337
+encoding_check=OK
+
+# ---- stderr ----
+

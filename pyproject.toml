@@ -1,0 +1,28 @@
+[project]
+name = "interaction-record-mapper"
+version = "1.0.0"
+description = "InteractionRecordMapper for source_type=interaction_record imports (visit/call/im/meeting/email/event_chat)"
+requires-python = ">=3.11"
+dependencies = [
+  "SQLAlchemy>=2.0,<3",
+  "psycopg[binary]>=3.1,<4",
+  "PyYAML>=6,<7",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+interaction-mapper = "interaction_mapper.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["pg: requires a real PostgreSQL 16 instance via PG16_URL"]

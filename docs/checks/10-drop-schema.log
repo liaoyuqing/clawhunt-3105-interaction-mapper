@@ -1,0 +1,9 @@
+# step: 10-drop-schema
+# cwd: <repo>
+# command: python -m interaction_mapper.cli drop --schema it3105_ev
+# EXIT_CODE: 0
+# ---- stdout ----
+schema it3105_ev dropped
+
+# ---- stderr ----
+

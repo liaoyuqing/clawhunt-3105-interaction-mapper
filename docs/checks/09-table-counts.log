@@ -1,0 +1,15 @@
+# step: 09-table-counts
+# cwd: <repo>
+# command: python -m interaction_mapper.cli counts --schema it3105_ev
+# EXIT_CODE: 0
+# ---- stdout ----
+{
+  "interaction_import_issue": 10,
+  "interaction": 53,
+  "contact": 8,
+  "staff": 4,
+  "company": 7
+}
+
+# ---- stderr ----
+

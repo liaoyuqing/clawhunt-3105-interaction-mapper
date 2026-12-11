@@ -1,0 +1,32 @@
+# step: 04-dry-run
+# cwd: <repo>
+# command: python -m interaction_mapper.cli dry-run --csv samples/interactions_sample.csv --config config --roster stubs/roster_batch.json --out out/report.json
+# EXIT_CODE: 0
+# ---- stdout ----
+{
+  "rows": 54,
+  "status": {
+    "imported": 51,
+    "failed": 2,
+    "duplicate": 1
+  },
+  "interactions": 54,
+  "interactions_to_insert": 53,
+  "interactions_duplicate": 1,
+  "warnings": {
+    "MULTI_ENTRY_SPLIT": 1,
+    "PII_IN_NOTES": 2,
+    "TEXT_TRUNCATED": 1,
+    "STAFF_UNMATCHED": 1,
+    "CONTACT_UNMATCHED": 1,
+    "TAG_UNKNOWN": 1,
+    "DUPLICATE_SKIPPED": 1
+  },
+  "errors": {
+    "COMPANY_UNMATCHED": 1,
+    "INVALID_DATE": 1
+  }
+}
+
+# ---- stderr ----
+

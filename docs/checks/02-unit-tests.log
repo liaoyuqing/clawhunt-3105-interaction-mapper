@@ -1,0 +1,10 @@
+# step: 02-unit-tests
+# cwd: <repo>
+# command: python -m pytest -q -m not pg
+# EXIT_CODE: 0
+# ---- stdout ----
+..............................                                           [100%]
+30 passed, 11 deselected in 0.73s
+
+# ---- stderr ----
+

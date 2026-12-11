@@ -1,0 +1,10 @@
+# step: 03-pg-tests
+# cwd: <repo>
+# command: python -m pytest -q -m pg
+# EXIT_CODE: 0
+# ---- stdout ----
+...........                                                              [100%]
+11 passed, 30 deselected in 17.22s
+
+# ---- stderr ----
+

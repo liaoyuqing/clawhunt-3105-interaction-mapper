@@ -1,0 +1,66 @@
+# step: 05-compare-line-by-line
+# cwd: <repo>
+# command: python scripts/compare_results.py --report out/report.json --expected samples/expected_results.json
+# EXIT_CODE: 0
+# ---- stdout ----
+row   2 OK   1 interactions, 13 business fields equal
+row   3 OK   1 interactions, 13 business fields equal
+row   4 OK   1 interactions, 13 business fields equal
+row   5 OK   1 interactions, 13 business fields equal
+row   6 OK   1 interactions, 13 business fields equal
+row   7 OK   1 interactions, 13 business fields equal
+row   8 OK   1 interactions, 13 business fields equal
+row   9 OK   1 interactions, 13 business fields equal
+row  10 OK   1 interactions, 13 business fields equal
+row  11 OK   1 interactions, 13 business fields equal
+row  12 OK   1 interactions, 13 business fields equal
+row  13 OK   1 interactions, 13 business fields equal
+row  14 OK   1 interactions, 13 business fields equal
+row  15 OK   1 interactions, 13 business fields equal
+row  16 OK   1 interactions, 13 business fields equal
+row  17 OK   1 interactions, 13 business fields equal
+row  18 OK   1 interactions, 13 business fields equal
+row  19 OK   1 interactions, 13 business fields equal
+row  20 OK   1 interactions, 13 business fields equal
+row  21 OK   1 interactions, 13 business fields equal
+row  22 OK   1 interactions, 13 business fields equal
+row  23 OK   1 interactions, 13 business fields equal
+row  24 OK   1 interactions, 13 business fields equal
+row  25 OK   1 interactions, 13 business fields equal
+row  26 OK   1 interactions, 13 business fields equal
+row  27 OK   1 interactions, 13 business fields equal
+row  28 OK   1 interactions, 13 business fields equal
+row  29 OK   1 interactions, 13 business fields equal
+row  30 OK   1 interactions, 13 business fields equal
+row  31 OK   1 interactions, 13 business fields equal
+row  32 OK   1 interactions, 13 business fields equal
+row  33 OK   1 interactions, 13 business fields equal
+row  34 OK   1 interactions, 13 business fields equal
+row  35 OK   1 interactions, 13 business fields equal
+row  36 OK   1 interactions, 13 business fields equal
+row  37 OK   1 interactions, 13 business fields equal
+row  38 OK   1 interactions, 13 business fields equal
+row  39 OK   1 interactions, 13 business fields equal
+row  40 OK   1 interactions, 13 business fields equal
+row  41 OK   1 interactions, 13 business fields equal
+row  42 OK   1 interactions, 13 business fields equal
+row  43 OK   1 interactions, 13 business fields equal
+row  44 OK   1 interactions, 13 business fields equal
+row  45 OK   1 interactions, 13 business fields equal
+row  46 OK   0 interactions, 1 business fields equal
+row  47 OK   3 interactions, 37 business fields equal
+row  48 OK   1 interactions, 13 business fields equal
+row  49 OK   1 interactions, 13 business fields equal
+row  50 OK   1 interactions, 13 business fields equal
+row  51 OK   1 interactions, 13 business fields equal
+row  52 OK   1 interactions, 13 business fields equal
+row  53 OK   1 interactions, 13 business fields equal
+row  54 OK   0 interactions, 1 business fields equal
+row  55 OK   1 interactions, 13 business fields equal
+identical_rows=54/54
+total_interactions=54
+business_fields_compared=12 per interaction + status/company/warnings/errors per row
+compare=PASS
+
+# ---- stderr ----
+

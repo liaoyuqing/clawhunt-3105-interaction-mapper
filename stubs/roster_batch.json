@@ -1,0 +1,156 @@
+{
+  "batch": {
+    "batch_id": "MB-2026-11-30-001",
+    "source": "member_roster_import",
+    "committed_at": "2026-11-30T09:00:00+08:00",
+    "note": "stub of the committed roster batch: companies / contacts / staff directories"
+  },
+  "companies": [
+    {
+      "company_no": "C-1001",
+      "company_id": "812657f4-dd64-5d5d-b000-2942a89befc5",
+      "name": "杭州云杉智能科技有限公司",
+      "match_key": "杭州云杉智能科技",
+      "aliases": [
+        "云杉智能",
+        "云杉科技"
+      ]
+    },
+    {
+      "company_no": "C-1002",
+      "company_id": "6d6e2f70-0517-5c96-810a-d8ca00859e70",
+      "name": "宁波蓝港精密制造有限公司",
+      "match_key": "宁波蓝港精密制造",
+      "aliases": [
+        "蓝港精密",
+        "蓝港制造"
+      ]
+    },
+    {
+      "company_no": "C-1003",
+      "company_id": "064efce3-d4dc-5522-83d0-c65be6074f6c",
+      "name": "苏州禾木生物医药有限公司",
+      "match_key": "苏州禾木生物医药",
+      "aliases": [
+        "禾木生物",
+        "禾木医药"
+      ]
+    },
+    {
+      "company_no": "C-1004",
+      "company_id": "883df904-98ca-5c4b-beca-4b4077420c4c",
+      "name": "合肥星河数据服务有限公司",
+      "match_key": "合肥星河数据服务",
+      "aliases": [
+        "星河数据"
+      ]
+    },
+    {
+      "company_no": "C-1005",
+      "company_id": "7e03f70b-cfbb-59fc-aee0-5d91bf2ed02f",
+      "name": "上海澄明品牌管理有限公司",
+      "match_key": "上海澄明品牌管理",
+      "aliases": [
+        "澄明品牌"
+      ]
+    },
+    {
+      "company_no": "C-1006",
+      "company_id": "2726ba10-11f8-5996-a7a2-990d6450aa19",
+      "name": "南京青禾新能源有限公司",
+      "match_key": "南京青禾新能源",
+      "aliases": [
+        "青禾新能源"
+      ]
+    },
+    {
+      "company_no": "C-1007",
+      "company_id": "df4ad76d-5274-5649-b20f-3e1c97aeb01c",
+      "name": "成都川行文化传播有限公司",
+      "match_key": "成都川行文化传播",
+      "aliases": [
+        "川行文化"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "contact_no": "P-1001",
+      "contact_id": "adf79a14-2aeb-5374-9b51-6b8f31c7cf0b",
+      "company_id": "812657f4-dd64-5d5d-b000-2942a89befc5",
+      "name": "王磊",
+      "match_key": "王磊"
+    },
+    {
+      "contact_no": "P-1002",
+      "contact_id": "18197214-1b30-58d6-b085-4df3c5c7c2ba",
+      "company_id": "812657f4-dd64-5d5d-b000-2942a89befc5",
+      "name": "陈晓芸",
+      "match_key": "陈晓芸"
+    },
+    {
+      "contact_no": "P-1003",
+      "contact_id": "75ff8856-05ea-5239-8ab1-ea8bf72cdf92",
+      "company_id": "6d6e2f70-0517-5c96-810a-d8ca00859e70",
+      "name": "李国强",
+      "match_key": "李国强"
+    },
+    {
+      "contact_no": "P-1004",
+      "contact_id": "8d2b73df-ae14-5668-b859-cb6e75807386",
+      "company_id": "064efce3-d4dc-5522-83d0-c65be6074f6c",
+      "name": "周颖",
+      "match_key": "周颖"
+    },
+    {
+      "contact_no": "P-1005",
+      "contact_id": "90a94b58-7720-5e12-ba26-b004c11cec38",
+      "company_id": "883df904-98ca-5c4b-beca-4b4077420c4c",
+      "name": "赵鹏",
+      "match_key": "赵鹏"
+    },
+    {
+      "contact_no": "P-1006",
+      "contact_id": "76853309-15f9-5bb5-8661-d5ae3fa3c992",
+      "company_id": "7e03f70b-cfbb-59fc-aee0-5d91bf2ed02f",
+      "name": "孙倩",
+      "match_key": "孙倩"
+    },
+    {
+      "contact_no": "P-1007",
+      "contact_id": "8a992010-28b9-5d11-bfbb-de4647bb1ecc",
+      "company_id": "2726ba10-11f8-5996-a7a2-990d6450aa19",
+      "name": "吴昊",
+      "match_key": "吴昊"
+    },
+    {
+      "contact_no": "P-1008",
+      "contact_id": "e6775e5c-4cb1-5b0a-9a2e-8ddea2ee6072",
+      "company_id": "df4ad76d-5274-5649-b20f-3e1c97aeb01c",
+      "name": "何静",
+      "match_key": "何静"
+    }
+  ],
+  "staff": [
+    {
+      "employee_no": "E1001",
+      "staff_user_id": "c01d3449-03ee-540a-a2d9-dca9ed6afb19",
+      "name": "林可"
+    },
+    {
+      "employee_no": "E1002",
+      "staff_user_id": "401c774c-3e1a-5f06-b014-750acfab8a2f",
+      "name": "张帆"
+    },
+    {
+      "employee_no": "E1003",
+      "staff_user_id": "7c677eab-560d-51ef-b4c4-eab34e62c834",
+      "name": "沈亦舟"
+    },
+    {
+      "employee_no": "E1004",
+      "staff_user_id": "cdd6ba61-b609-5f64-a18a-25d2282ed1cc",
+      "name": "唐宁"
+    }
+  ]
+}

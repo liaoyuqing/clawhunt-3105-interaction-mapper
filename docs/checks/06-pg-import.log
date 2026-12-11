@@ -1,0 +1,32 @@
+# step: 06-pg-import
+# cwd: <repo>
+# command: python -m interaction_mapper.cli import --csv samples/interactions_sample.csv --config config --roster stubs/roster_batch.json --schema it3105_ev --recreate --out out/report_db.json
+# EXIT_CODE: 0
+# ---- stdout ----
+{
+  "schema": "it3105_ev",
+  "seeded": {
+    "company": 7,
+    "staff": 4,
+    "contact": 8
+  },
+  "saved": {
+    "interactions_inserted": 53,
+    "issues_inserted": 10
+  },
+  "status": {
+    "imported": 51,
+    "failed": 2,
+    "duplicate": 1
+  },
+  "counts": {
+    "interaction_import_issue": 10,
+    "interaction": 53,
+    "contact": 8,
+    "staff": 4,
+    "company": 7
+  }
+}
+
+# ---- stderr ----
+
