@@ -44,21 +44,17 @@ row  39 OK   1 interactions, 13 business fields equal
 row  40 OK   1 interactions, 13 business fields equal
 row  41 OK   1 interactions, 13 business fields equal
 row  42 OK   1 interactions, 13 business fields equal
-row  43 OK   1 interactions, 13 business fields equal
-row  44 OK   1 interactions, 13 business fields equal
+row  43 OK   0 interactions, 1 business fields equal
+row  44 OK   3 interactions, 37 business fields equal
 row  45 OK   1 interactions, 13 business fields equal
-row  46 OK   0 interactions, 1 business fields equal
-row  47 OK   3 interactions, 37 business fields equal
+row  46 OK   1 interactions, 13 business fields equal
+row  47 OK   1 interactions, 13 business fields equal
 row  48 OK   1 interactions, 13 business fields equal
 row  49 OK   1 interactions, 13 business fields equal
 row  50 OK   1 interactions, 13 business fields equal
 row  51 OK   1 interactions, 13 business fields equal
-row  52 OK   1 interactions, 13 business fields equal
-row  53 OK   1 interactions, 13 business fields equal
-row  54 OK   0 interactions, 1 business fields equal
-row  55 OK   1 interactions, 13 business fields equal
-identical_rows=54/54
-total_interactions=54
+identical_rows=50/50
+total_interactions=51
 business_fields_compared=12 per interaction + status/company/warnings/errors per row
 compare=PASS
 

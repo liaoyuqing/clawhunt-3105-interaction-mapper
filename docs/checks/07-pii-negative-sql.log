@@ -9,7 +9,7 @@ needles_extracted_from_sample=4 (values not printed)
 sql_template=SELECT count(*) FROM <schema>.<table> WHERE position(:needle in <text_column>) > 0
 position_scan_findings=0
 content_like_hits=0
-masked_star_rows=2 / total_interaction_rows=53
+masked_star_rows=2 / total_interaction_rows=50
 pii_probe=PASS
 
 # ---- stderr ----

@@ -26,7 +26,15 @@ from sqlalchemy.dialects.postgresql import ARRAY, UUID, insert as pg_insert
 from sqlalchemy.engine import Connection, Engine
 
 from .config import Roster
-from .models import CONTENT_MAX_CHARS, DATE_PRECISIONS, INTERACTION_TYPES, RowResult
+from .models import (
+    CONTENT_MAX_CHARS,
+    DATE_PRECISIONS,
+    INTERACTION_TYPES,
+    PII_GUARD_TRIGGERED,
+    Issue,
+    RowResult,
+)
+from .textnorm import find_pii_residue
 
 TABLES = ("interaction_import_issue", "interaction", "contact", "staff", "company")
 
@@ -199,6 +207,18 @@ def import_results(engine: Engine, metadata: MetaData, results: list[RowResult],
         for result in results:
             for draft in result.interactions:
                 if draft.stored != "pending":
+                    continue
+                residue = (find_pii_residue(draft.content)
+                           + find_pii_residue(draft.next_step or ""))
+                if residue:
+                    draft.stored = "rejected"
+                    result.issues.append(Issue(
+                        code=PII_GUARD_TRIGGERED,
+                        message="写库前守卫拦截：正文或下一步计划仍含疑似未脱敏号码，本条不写入",
+                        source_row_no=draft.source_row_no,
+                        source_segment_no=draft.source_segment_no,
+                        natural_key=draft.natural_key,
+                    ))
                     continue
                 stmt = pg_insert(interaction_table).values(
                     org_id=org_id, site_id=site_id, company_id=draft.company_id,

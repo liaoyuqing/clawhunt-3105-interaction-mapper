@@ -17,11 +17,13 @@
     python -m pip install -r requirements.txt
     python scripts/build_sample.py
     python -m interaction_mapper.cli dry-run --csv samples/interactions_sample.csv \
-        --config config --roster stubs/roster_batch.json --out out/report.json \
+        --config config --roster stubs/roster_batch.json --out out/report.json
+    python scripts/compare_results.py --report out/report.json \
         --expected samples/expected_results.json
 
-预期输出：summary JSON（54 行 / 54 条互动 / imported 51、failed 2、duplicate 1），
-并打印 compare: 逐行一致（54 行 / 54 条互动）。
+预期输出：dry-run 打印 summary JSON（50 行 / 51 条互动 / imported 48、failed 1、
+duplicate 1）；compare_results.py 打印 identical_rows=50/50、compare=PASS。
+dry-run 只生成报告，逐行比对由 compare_results.py 单独完成（两条命令各自 EXIT=0）。
 
 ## 2. 目录结构
 
@@ -29,11 +31,11 @@
     config/interaction_types.yaml  跟进方式同义词表（canonical -> 源表写法）
     config/tag_synonyms.yaml       需求标签同义词表
     stubs/roster_batch.json     已提交会员名册批次的接口桩（企业/联系人/员工目录）
-    samples/interactions_sample.csv   GB18030 编码、54 行虚构样例
+    samples/interactions_sample.csv   GB18030 编码、恰好 50 行虚构样例
     samples/expected_results.json    逐行预期答案（人工编写，含预期 warning/error）
     scripts/build_sample.py     由声明式样例清单生成 CSV 与预期答案
     scripts/collect_evidence.py 一键复跑全部验证并写 docs/checks/*.log
-    tests/                      30 个单元/契约用例 + 11 个 PostgreSQL 集成用例
+    tests/                      34 个单元/契约用例 + 12 个 PostgreSQL 集成用例
     docs/checks/                真跑命令的原始输出（含 EXIT_CODE）
 
 ## 3. 字段对照
@@ -62,12 +64,17 @@ created_by/updated_at/deleted_at 审计列。
 ## 4. 脱敏与清洗规则
 
 脱敏顺序：18 位身份证 -> 15 位旧身份证 -> 16–19 位银行卡 -> 大陆手机号（1[3-9] 开头 11 位）。
+匹配前先归一化（全角数字转 ASCII），并允许号码内部出现空格/连字符/全角横线，因此
+“3301 0619 9203 145678”“138-1234-5678”“１３８１２３４５６７８”都能命中。
 
 - 身份证/银行卡：仅保留后 4 位，其余替换为 *（例：**************5678）
 - 手机号：前 3 + **** + 后 4（例：138****5678）
 - 命中即产生 warning PII_IN_NOTES；问题消息只写“哪类、几处”，**不含原值**
 - 原值不落库、不进报告、不进日志；content 与 next_step 都脱敏，先脱敏再截断
 - 自然键使用“已脱敏且已截断”的正文，避免原文经哈希侧信道泄漏
+- 双层防护：归一化掩码之后、写库之前再做一次残留守卫（11+ 连续数字、身份证校验位、
+  手机号模式）；命中则整行拒绝入库并记 error PII_GUARD_TRIGGERED，仓储层写入前还有
+  同样一道兜底守卫；入库后再用全部 text/varchar 列做一次原值否定检索
 
 其他规则：
 
@@ -116,7 +123,7 @@ companies/contacts/staff 三段）。生产接入时替换 config.load_roster �
     # 一键复跑并生成证据日志（需要 PG16_URL）
     python scripts/collect_evidence.py
 
-预期：41 个用例全绿；导入 53 条互动 + 10 条导入问题；原文检索 0 命中；
+预期：46 个用例全绿；导入 50 条互动 + 9 条导入问题；原文检索 0 命中；
 二次导入 0 新增（幂等）；脚本退出码 0。真实输出见 docs/checks/。
 
 ## 7. 边界

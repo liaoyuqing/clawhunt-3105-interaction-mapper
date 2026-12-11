@@ -38,7 +38,7 @@ def main() -> int:
     print(f"utf8_decode_fails={utf8_fails} (proof the file is not UTF-8)")
     print(f"header_columns={len(header)} data_rows={len(data)} row_widths={widths}")
     print(f"max_cell_chars={max_chars} cjk_chars={cjk}")
-    ok = decoded and not has_bom and utf8_fails and len(data) >= 50 and widths == [len(header)]
+    ok = decoded and not has_bom and utf8_fails and len(data) == 50 and widths == [len(header)]
     print(f"encoding_check={'OK' if ok else 'FAILED'}")
     return 0 if ok else 1
 

@@ -102,8 +102,16 @@ def test_sample_matches_expected_answer_file(config_dir, roster_path, sample_csv
     results = run(sample_csv, config_dir, roster_path)
     report = build_report(results, source=sample_csv.name)
     expected = json.loads(expected_path.read_text(encoding="utf-8"))
-    assert report["summary"]["rows"] == 54
+    assert report["summary"]["rows"] == 50
     assert compare_rows(report, expected) == []
+
+
+def test_pii_guard_rejects_row_with_residual_number(config_dir, roster_path):
+    mapper = build_mapper(config_dir, roster_path)
+    result = mapper.map_row(1, base_row(content="订单号 123456789012，其余沟通正常。"))
+    assert result.status == "failed"
+    assert "PII_GUARD_TRIGGERED" in result.error_codes
+    assert result.interactions == []
 
 
 def test_report_never_contains_raw_pii(config_dir, roster_path, sample_csv):

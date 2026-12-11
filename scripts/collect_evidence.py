@@ -50,7 +50,7 @@ def redact(text: str) -> str:
         text = re.sub(r"postgresql\+psycopg://\S+", "<db-dsn>", text)
         text = re.sub(r"postgresql://\S+", "<db-dsn>", text)
     text = text.replace(str(ROOT), "<repo>")
-    text = text.replace("E:\\AI接单", "<workspace>")
+    text = text.replace(str(ROOT.parents[4]), "<workspace>")
     return text
 
 

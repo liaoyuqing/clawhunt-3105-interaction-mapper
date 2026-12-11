@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from interaction_mapper.textnorm import (
+    find_pii_residue,
     mask_pii,
     natural_key,
     normalize_key,
@@ -46,6 +47,30 @@ def test_truncate_at_5000_characters():
     assert was_truncated is True
     assert original == 5200
     assert len(truncated) == 5000
+
+
+def test_spaced_and_hyphenated_numbers_are_masked():
+    raw = "证件 3301 0619 9203 145678，手机 138-1234-5678"
+    masked, counts = mask_pii(raw)
+    assert counts == {"id_card": 1, "bank_card": 0, "mobile": 1}
+    compact = masked.replace(" ", "").replace("-", "")
+    assert "330106199203145678" not in compact
+    assert "13812345678" not in compact
+    assert "5678" in masked and "5678" in masked
+
+
+def test_fullwidth_numbers_are_normalised_and_masked():
+    raw = "证件 ３３０１０６１９９２０３１４５６７８，手机 １３８１２３４５６７８"
+    masked, counts = mask_pii(raw)
+    assert counts == {"id_card": 1, "bank_card": 0, "mobile": 1}
+    assert "330106199203145678" not in masked
+    assert "13812345678" not in masked
+    assert "****" in masked
+
+
+def test_residue_guard_detects_unmasked_long_numbers():
+    assert find_pii_residue("订单号 123456789012") == ["long_digit_run"]
+    assert find_pii_residue("证件 **************5678，手机 138****5678") == []
 
 
 def test_natural_key_is_sha256_of_normalised_prefix():

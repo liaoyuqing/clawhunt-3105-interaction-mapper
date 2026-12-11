@@ -4,8 +4,8 @@
 # EXIT_CODE: 0
 # ---- stdout ----
 {
-  "interaction_import_issue": 10,
-  "interaction": 53,
+  "interaction_import_issue": 9,
+  "interaction": 50,
   "contact": 8,
   "staff": 4,
   "company": 7

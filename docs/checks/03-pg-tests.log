@@ -3,8 +3,8 @@
 # command: python -m pytest -q -m pg
 # EXIT_CODE: 0
 # ---- stdout ----
-...........                                                              [100%]
-11 passed, 30 deselected in 17.22s
+............                                                             [100%]
+12 passed, 34 deselected in 18.77s
 
 # ---- stderr ----
 

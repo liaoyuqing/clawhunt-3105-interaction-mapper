@@ -87,7 +87,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
     csv_rows: list[dict[str, str]] = []
     expected: list[dict] = []
 
-    for i in range(1, 45):
+    for i in range(1, 42):
         company_no, company_name, company_key = COMPANIES[(i - 1) % 7]
         contact_name = CONTACTS[company_no][i % len(CONTACTS[company_no])]
         staff_name, staff_no = STAFF[(i - 1) % 4]
@@ -96,7 +96,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         day = BASE_DAY + timedelta(days=i - 1)
         raw_date = fmt_date(day, i % 3)
         occurred, precision = day.isoformat(), "day"
-        if i == 44:
+        if i == 41:
             raw_date = f"{day.isoformat()} 16:20"
             occurred, precision = f"{day.isoformat()}T16:20:00+08:00", "minute"
         next_step = None if i % 4 == 0 else f"下一步 {i}：整理需求清单并回传"
@@ -129,7 +129,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
                 attachment, content)],
         })
 
-    # Row 45: unknown company -> hard error, nothing imported.
+    # Row 43: unknown company -> hard error, nothing imported.
     csv_rows.append({
         "跟进日期": "2026-04-01", "企业名称": "不存在企业有限公司", "联系人": "刘洋",
         "跟进方式": "电话", "沟通纪要": "电话沟通合作意向。", "客户经理": "林可",
@@ -137,11 +137,11 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "备注": "疑似手工录入错误",
     })
     expected.append({
-        "row_no": 46, "status": "failed", "company_match_key": None,
+        "row_no": 43, "status": "failed", "company_match_key": None,
         "warnings": [], "errors": ["COMPANY_UNMATCHED"], "interactions": [],
     })
 
-    # Row 46: one cell with three date-started entries -> three interactions.
+    # Row 44: one cell with three date-started entries -> three interactions.
     split_cell = (
         "2026-04-10 09:30 致电王磊确认融资材料；"
         "2026-04-11 10:00 致电财务补充报表；"
@@ -154,7 +154,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "", "附件名": "", "备注": "两次电话一次回访合并记录",
     })
     expected.append({
-        "row_no": 47, "status": "imported", "company_match_key": "杭州云杉智能科技",
+        "row_no": 44, "status": "imported", "company_match_key": "杭州云杉智能科技",
         "warnings": ["MULTI_ENTRY_SPLIT"], "errors": [],
         "interactions": [
             interaction(1, "call", "2026-04-10T09:30:00+08:00", "minute",
@@ -169,7 +169,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         ],
     })
 
-    # Row 47: id card + mobile in the notes cell.
+    # Row 45: id card + mobile in the notes cell.
     id_cell = "王磊身份证 330106199203145678，手机 13812345678，用于开户材料核对。"
     csv_rows.append({
         "跟进日期": "2026-04-13", "企业名称": "杭州云杉智能科技有限公司",
@@ -178,7 +178,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "2026-04-20", "附件名": "开户资料清单.pdf", "备注": "",
     })
     expected.append({
-        "row_no": 48, "status": "imported", "company_match_key": "杭州云杉智能科技",
+        "row_no": 45, "status": "imported", "company_match_key": "杭州云杉智能科技",
         "warnings": ["PII_IN_NOTES"], "errors": [],
         "interactions": [interaction(
             1, "meeting", "2026-04-13", "day", "杭州云杉智能科技", "王磊", "E1002",
@@ -186,7 +186,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
             "王磊身份证 **************5678，手机 138****5678，用于开户材料核对。")],
     })
 
-    # Row 48: bank card + mobile.
+    # Row 46: bank card + mobile.
     bank_cell = "收款账户 6222020200112233445，联系人电话 13987654321。"
     csv_rows.append({
         "跟进日期": "2026-04-14", "企业名称": "宁波蓝港精密制造有限公司",
@@ -195,7 +195,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "2026-04-21", "附件名": "收款账户说明.pdf", "备注": "",
     })
     expected.append({
-        "row_no": 49, "status": "imported", "company_match_key": "宁波蓝港精密制造",
+        "row_no": 46, "status": "imported", "company_match_key": "宁波蓝港精密制造",
         "warnings": ["PII_IN_NOTES"], "errors": [],
         "interactions": [interaction(
             1, "email", "2026-04-14", "day", "宁波蓝港精密制造", "李国强", "E1003",
@@ -203,7 +203,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
             "收款账户 ***************3445，联系人电话 139****4321。")],
     })
 
-    # Row 49: 5206 characters -> truncated to 5000 with a warning.
+    # Row 47: 5206 characters -> truncated to 5000 with a warning.
     long_content = "长文本纪要：" + "明" * 5200
     csv_rows.append({
         "跟进日期": "2026-04-15", "企业名称": "苏州禾木生物医药有限公司",
@@ -212,14 +212,14 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "", "附件名": "", "备注": "现场走访纪要"
     })
     expected.append({
-        "row_no": 50, "status": "imported", "company_match_key": "苏州禾木生物医药",
+        "row_no": 47, "status": "imported", "company_match_key": "苏州禾木生物医药",
         "warnings": ["TEXT_TRUNCATED"], "errors": [],
         "interactions": [interaction(
             1, "visit", "2026-04-15", "day", "苏州禾木生物医药", "周颖", "E1004",
             ["人才招聘"], None, None, None, long_content[:5000])],
     })
 
-    # Row 50: staff name outside the employee directory.
+    # Row 48: staff name outside the employee directory.
     csv_rows.append({
         "跟进日期": "2026-04-16", "企业名称": "苏州禾木生物医药有限公司",
         "联系人": "周颖", "跟进方式": "拜访", "沟通纪要": "与周颖沟通年度服务续签。",
@@ -227,7 +227,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "2026-04-23", "附件名": "", "备注": "",
     })
     expected.append({
-        "row_no": 51, "status": "imported", "company_match_key": "苏州禾木生物医药",
+        "row_no": 48, "status": "imported", "company_match_key": "苏州禾木生物医药",
         "warnings": ["STAFF_UNMATCHED"], "errors": [],
         "interactions": [interaction(
             1, "visit", "2026-04-16", "day", "苏州禾木生物医药", "周颖", None,
@@ -235,7 +235,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
             "与周颖沟通年度服务续签。")],
     })
 
-    # Row 51: contact outside the roster -> company-level interaction.
+    # Row 49: contact outside the roster -> company-level interaction.
     csv_rows.append({
         "跟进日期": "2026-04-17", "企业名称": "宁波蓝港精密制造有限公司",
         "联系人": "郑一凡", "跟进方式": "电话", "沟通纪要": "电话沟通新产线进度。",
@@ -243,7 +243,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "下次跟进日期": "2026-04-24", "附件名": "", "备注": "联系人未在名册",
     })
     expected.append({
-        "row_no": 52, "status": "imported", "company_match_key": "宁波蓝港精密制造",
+        "row_no": 49, "status": "imported", "company_match_key": "宁波蓝港精密制造",
         "warnings": ["CONTACT_UNMATCHED"], "errors": [],
         "interactions": [interaction(
             1, "call", "2026-04-17", "day", "宁波蓝港精密制造", None, "E1002",
@@ -251,7 +251,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
             "电话沟通新产线进度。")],
     })
 
-    # Row 52: tag synonyms plus one unknown tag kept as a free tag.
+    # Row 50: tag synonyms plus one unknown tag kept as a free tag.
     csv_rows.append({
         "跟进日期": "2026-04-18", "企业名称": "合肥星河数据服务有限公司",
         "联系人": "赵鹏", "跟进方式": "会议", "沟通纪要": "会议梳理申报与法律需求。",
@@ -260,7 +260,7 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
         "附件名": "需求梳理表.pdf", "备注": "法务需求待评估",
     })
     expected.append({
-        "row_no": 53, "status": "imported", "company_match_key": "合肥星河数据服务",
+        "row_no": 50, "status": "imported", "company_match_key": "合肥星河数据服务",
         "warnings": ["TAG_UNKNOWN"], "errors": [],
         "interactions": [interaction(
             1, "meeting", "2026-04-18", "day", "合肥星河数据服务", "赵鹏", "E1003",
@@ -268,26 +268,14 @@ def build() -> tuple[list[dict[str, str]], list[dict]]:
             "需求梳理表.pdf", "会议梳理申报与法律需求。")],
     })
 
-    # Row 53: impossible date -> hard error.
-    csv_rows.append({
-        "跟进日期": "2026-13-45", "企业名称": "上海澄明品牌管理有限公司",
-        "联系人": "孙倩", "跟进方式": "电话", "沟通纪要": "电话沟通品牌活动排期。",
-        "客户经理": "唐宁", "需求标签": "市场合作", "下一步计划": "",
-        "下次跟进日期": "", "附件名": "", "备注": "日期待补",
-    })
-    expected.append({
-        "row_no": 54, "status": "failed", "company_match_key": "上海澄明品牌管理",
-        "warnings": [], "errors": ["INVALID_DATE"], "interactions": [],
-    })
-
-    # Row 54: exact duplicate of row 44 -> natural-key duplicate.
-    duplicate = csv_rows[43].copy()
+    # Row 51: exact duplicate of row 42 -> natural-key duplicate.
+    duplicate = csv_rows[40].copy()
     csv_rows.append(duplicate)
-    duplicate_interaction = dict(expected[43]["interactions"][0])
+    duplicate_interaction = dict(expected[40]["interactions"][0])
     expected.append({
-        "row_no": 55,
+        "row_no": 51,
         "status": "duplicate",
-        "company_match_key": expected[43]["company_match_key"],
+        "company_match_key": expected[40]["company_match_key"],
         "warnings": ["DUPLICATE_SKIPPED"],
         "errors": [],
         "interactions": [duplicate_interaction],

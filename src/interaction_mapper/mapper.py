@@ -14,6 +14,7 @@ from .models import (
     INVALID_DATE,
     MULTI_ENTRY_SPLIT,
     NEXT_FOLLOW_UP_INVALID,
+    PII_GUARD_TRIGGERED,
     PII_IN_NOTES,
     STAFF_UNMATCHED,
     TAG_UNKNOWN,
@@ -23,7 +24,14 @@ from .models import (
     RowResult,
 )
 from .tags import map_tags, split_tag_tokens
-from .textnorm import mask_pii, natural_key, normalize_text, pii_message, truncate_content
+from .textnorm import (
+    find_pii_residue,
+    mask_pii,
+    natural_key,
+    normalize_text,
+    pii_message,
+    truncate_content,
+)
 
 
 class Mapper:
@@ -38,7 +46,7 @@ class Mapper:
                      source_segment_no=segment_no)
 
     def _clean_cell(self, raw: str, row_no: int, segment_no: int, issues: list[Issue],
-                    field_label: str) -> tuple[str, bool]:
+                    field_label: str) -> tuple[str, bool, bool]:
         masked, counts = mask_pii(raw)
         if any(counts.values()):
             issues.append(self._issue(PII_IN_NOTES, pii_message(counts, field_label),
@@ -49,7 +57,13 @@ class Mapper:
                 TEXT_TRUNCATED,
                 f"{field_label}原文 {len(masked)} 字，超过 5000 字已截断",
                 row_no, segment_no))
-        return truncated, was_truncated
+        residue = find_pii_residue(truncated)
+        if residue:
+            issues.append(self._issue(
+                PII_GUARD_TRIGGERED,
+                f"{field_label}清洗后仍检测到疑似未脱敏号码（{','.join(residue)}），整行拒绝入库",
+                row_no, segment_no))
+        return truncated, was_truncated, bool(residue)
 
     @staticmethod
     def _parse_day(value: str) -> date | None:
@@ -153,21 +167,30 @@ class Mapper:
                 f"跟进内容含 {len(segments)} 段以日期开头的记录，已拆分为 {len(segments)} 条互动",
                 row_no))
 
-        next_step, _ = (normalize_text(row.get("next_step", "")), False)
+        next_step = normalize_text(row.get("next_step", "")) or None
+        guard_hit = False
         if next_step:
-            next_step, _ = self._clean_cell(next_step, row_no, -1, result.issues, "下一步计划")
+            next_step, _, guarded = self._clean_cell(
+                next_step, row_no, -1, result.issues, "下一步计划")
+            guard_hit = guard_hit or guarded
         else:
             next_step = None
         attachment_raw = normalize_text(row.get("attachment", ""))
         attachment = attachment_raw or None
 
+        if guard_hit:
+            result.status = "failed"
+            result.interactions.clear()
+            return result
         if result.status == "failed" or interaction_type is None:
             result.status = "failed"
             return result
 
         empty_segments = 0
         for index, segment in enumerate(segments, start=1):
-            content, _ = self._clean_cell(segment.text, row_no, index, result.issues, "跟进内容")
+            content, _, guarded = self._clean_cell(
+                segment.text, row_no, index, result.issues, "跟进内容")
+            guard_hit = guard_hit or guarded
             if not content:
                 empty_segments += 1
                 if len(segments) == 1:
@@ -203,6 +226,10 @@ class Mapper:
             )
             result.interactions.append(draft)
 
+        if guard_hit:
+            result.status = "failed"
+            result.interactions.clear()
+            return result
         if empty_segments and len(segments) > 1:
             result.issues.append(self._issue(
                 EMPTY_CONTENT, "拆分后存在空内容片段，空片段按空内容互动导入",

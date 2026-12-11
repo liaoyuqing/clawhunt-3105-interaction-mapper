@@ -1,7 +1,7 @@
 {
   "sample": "interactions_sample.csv",
   "encoding": "gb18030",
-  "row_count": 54,
+  "row_count": 50,
   "rows": [
     {
       "row_no": 2,
@@ -1045,8 +1045,8 @@
         {
           "segment": 1,
           "interaction_type": "email",
-          "occurred_at": "2026-04-11",
-          "date_precision": "day",
+          "occurred_at": "2026-04-11T16:20:00+08:00",
+          "date_precision": "minute",
           "company_match_key": "南京青禾新能源",
           "contact_match_key": "吴昊",
           "staff_employee_no": "E1001",
@@ -1063,83 +1063,6 @@
     },
     {
       "row_no": 43,
-      "status": "imported",
-      "company_match_key": "成都川行文化传播",
-      "warnings": [],
-      "errors": [],
-      "interactions": [
-        {
-          "segment": 1,
-          "interaction_type": "event_chat",
-          "occurred_at": "2026-04-12",
-          "date_precision": "day",
-          "company_match_key": "成都川行文化传播",
-          "contact_match_key": "何静",
-          "staff_employee_no": "E1002",
-          "tags": [
-            "人才招聘",
-            "场地合作"
-          ],
-          "next_step": "下一步 42：整理需求清单并回传",
-          "next_follow_up_on": null,
-          "source_attachment_name": "跟进记录_42.pdf",
-          "content": "沟通要点 42：了解企业经营情况与近期需求。"
-        }
-      ]
-    },
-    {
-      "row_no": 44,
-      "status": "imported",
-      "company_match_key": "杭州云杉智能科技",
-      "warnings": [],
-      "errors": [],
-      "interactions": [
-        {
-          "segment": 1,
-          "interaction_type": "visit",
-          "occurred_at": "2026-04-13",
-          "date_precision": "day",
-          "company_match_key": "杭州云杉智能科技",
-          "contact_match_key": "陈晓芸",
-          "staff_employee_no": "E1003",
-          "tags": [
-            "数字化改造",
-            "供应链对接"
-          ],
-          "next_step": "下一步 43：整理需求清单并回传",
-          "next_follow_up_on": "2026-04-20",
-          "source_attachment_name": null,
-          "content": "沟通要点 43：了解企业经营情况与近期需求。"
-        }
-      ]
-    },
-    {
-      "row_no": 45,
-      "status": "imported",
-      "company_match_key": "宁波蓝港精密制造",
-      "warnings": [],
-      "errors": [],
-      "interactions": [
-        {
-          "segment": 1,
-          "interaction_type": "call",
-          "occurred_at": "2026-04-14T16:20:00+08:00",
-          "date_precision": "minute",
-          "company_match_key": "宁波蓝港精密制造",
-          "contact_match_key": "李国强",
-          "staff_employee_no": "E1004",
-          "tags": [
-            "出海服务"
-          ],
-          "next_step": null,
-          "next_follow_up_on": null,
-          "source_attachment_name": null,
-          "content": "沟通要点 44：了解企业经营情况与近期需求。"
-        }
-      ]
-    },
-    {
-      "row_no": 46,
       "status": "failed",
       "company_match_key": null,
       "warnings": [],
@@ -1149,7 +1072,7 @@
       "interactions": []
     },
     {
-      "row_no": 47,
+      "row_no": 44,
       "status": "imported",
       "company_match_key": "杭州云杉智能科技",
       "warnings": [
@@ -1208,7 +1131,7 @@
       ]
     },
     {
-      "row_no": 48,
+      "row_no": 45,
       "status": "imported",
       "company_match_key": "杭州云杉智能科技",
       "warnings": [
@@ -1235,7 +1158,7 @@
       ]
     },
     {
-      "row_no": 49,
+      "row_no": 46,
       "status": "imported",
       "company_match_key": "宁波蓝港精密制造",
       "warnings": [
@@ -1262,7 +1185,7 @@
       ]
     },
     {
-      "row_no": 50,
+      "row_no": 47,
       "status": "imported",
       "company_match_key": "苏州禾木生物医药",
       "warnings": [
@@ -1289,7 +1212,7 @@
       ]
     },
     {
-      "row_no": 51,
+      "row_no": 48,
       "status": "imported",
       "company_match_key": "苏州禾木生物医药",
       "warnings": [
@@ -1316,7 +1239,7 @@
       ]
     },
     {
-      "row_no": 52,
+      "row_no": 49,
       "status": "imported",
       "company_match_key": "宁波蓝港精密制造",
       "warnings": [
@@ -1343,7 +1266,7 @@
       ]
     },
     {
-      "row_no": 53,
+      "row_no": 50,
       "status": "imported",
       "company_match_key": "合肥星河数据服务",
       "warnings": [
@@ -1372,19 +1295,9 @@
       ]
     },
     {
-      "row_no": 54,
-      "status": "failed",
-      "company_match_key": "上海澄明品牌管理",
-      "warnings": [],
-      "errors": [
-        "INVALID_DATE"
-      ],
-      "interactions": []
-    },
-    {
-      "row_no": 55,
+      "row_no": 51,
       "status": "duplicate",
-      "company_match_key": "宁波蓝港精密制造",
+      "company_match_key": "南京青禾新能源",
       "warnings": [
         "DUPLICATE_SKIPPED"
       ],
@@ -1392,19 +1305,20 @@
       "interactions": [
         {
           "segment": 1,
-          "interaction_type": "call",
-          "occurred_at": "2026-04-14T16:20:00+08:00",
+          "interaction_type": "email",
+          "occurred_at": "2026-04-11T16:20:00+08:00",
           "date_precision": "minute",
-          "company_match_key": "宁波蓝港精密制造",
-          "contact_match_key": "李国强",
-          "staff_employee_no": "E1004",
+          "company_match_key": "南京青禾新能源",
+          "contact_match_key": "吴昊",
+          "staff_employee_no": "E1001",
           "tags": [
-            "出海服务"
+            "融资需求",
+            "政策申报"
           ],
-          "next_step": null,
-          "next_follow_up_on": null,
+          "next_step": "下一步 41：整理需求清单并回传",
+          "next_follow_up_on": "2026-04-18",
           "source_attachment_name": null,
-          "content": "沟通要点 44：了解企业经营情况与近期需求。"
+          "content": "沟通要点 41：了解企业经营情况与近期需求。"
         }
       ]
     }
